@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BKM Movies - Stream Your Favorite Content</title>
+    <meta name="description"
+        content="Watch high-quality movies and videos on BKM Movies. Premium streaming experience for TV and Google TV.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-black text-white selection-red">
+    <!-- Main App Shell -->
+    <div id="app" class="hidden">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <span class="text-red">BKM</span> Movies
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-view="home">
+                    <i data-lucide="home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-item" data-view="trending">
+                    <i data-lucide="trending-up"></i>
+                    <span>Trending</span>
+                </a>
+                <a href="#" class="nav-item" data-view="movies">
+                    <i data-lucide="clapperboard"></i>
+                    <span>Movies</span>
+                </a>
+                <a href="#" class="nav-item" data-view="tv-shows">
+                    <i data-lucide="tv"></i>
+                    <span>TV Shows</span>
+                </a>
+                <div class="sidebar-divider"></div>
+                <a href="#" class="nav-item" data-view="library">
+                    <i data-lucide="play-square"></i>
+                    <span>Library</span>
+                </a>
+                <a href="#" class="nav-item" data-view="history">
+                    <i data-lucide="history"></i>
+                    <span>History</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="admin-login-btn" class="admin-btn">
+                    <i data-lucide="user-cog"></i>
+                    <span>Admin</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="search-container">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" placeholder="Search movies, videos, or actors..." id="main-search">
+                    <button class="voice-search">
+                        <i data-lucide="mic"></i>
+                    </button>
+                </div>
+                <div class="user-actions">
+                    <button class="icon-btn hover-glow"><i data-lucide="bell"></i></button>
+                    <button id="upload-btn" class="upload-trigger hidden">
+                        <i data-lucide="upload"></i>
+                        <span>Upload</span>
+                    </button>
+                    <div class="user-profile">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Admin" alt="User Avatar">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Video Grid Sections -->
+            <section class="hero-carousel" id="hero-carousel">
+                <!-- Hero content injected by JS -->
+            </section>
+
+            <section class="content-section">
+                <h2 class="section-title">Recommended for You</h2>
+                <div class="video-grid" id="recommended-grid">
+                    <!-- Video cards injected by JS -->
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2 class="section-title">Trending Now</h2>
+                <div class="video-grid" id="trending-grid">
+                    <!-- Video cards injected by JS -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Video Player Overlay -->
+    <div id="player-overlay" class="player-overlay hidden">
+        <div class="player-container">
+            <button class="close-player" id="close-player">
+                <i data-lucide="x"></i>
+            </button>
+            <video id="main-video" class="video-js" controls playsinline>
+                <source src="" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="video-info-overlay">
+                <h2 id="viewing-vtitle">Movie Title</h2>
+                <div class="quality-selector">
+                    <button class="quality-btn" id="quality-toggle">
+                        <i data-lucide="settings"></i>
+                        <span id="current-quality">1080p</span>
+                    </button>
+                    <div id="quality-menu" class="quality-menu hidden">
+                        <button data-q="4K">4K Ultra HD</button>
+                        <button data-q="1080p" class="active">1080p Full HD</button>
+                        <button data-q="720p">720p HD</button>
+                        <button data-q="480p">480p SD</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div id="upload-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Upload Movie/Video</h2>
+                <button class="close-modal" id="close-upload"><i data-lucide="x"></i></button>
+            </div>
+            <form id="upload-form" class="upload-form">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="up-title" required placeholder="Enter video title">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="up-desc" rows="3" placeholder="Enter description"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Thumbnail URL</label>
+                    <input type="text" id="up-thumb" placeholder="https://example.com/thumb.jpg">
+                    <p class="hint">Use a direct image link</p>
+                </div>
+                <div class="form-group">
+                    <label>Or Scan Local Folder (Best for Local Movies)</label>
+                    <input type="file" id="folder-input" webkitdirectory directory multiple class="file-input">
+                    <p class="hint">Select your 'Movies' folder to import everything instantly.</p>
+                </div>
+                <div class="form-group">
+                    <label>Video URL / File Path</label>
+                    <input type="text" id="up-video" placeholder="https://example.com/video.mp4">
+                    <p class="hint">Recommended: Local path or direct CDN link</p>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="up-category">
+                        <option value="movie">Movie</option>
+                        <option value="tv">TV Show</option>
+                        <option value="video">Short Video</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">Publish to BKM Movies</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="admin-modal" class="modal-overlay hidden">
+        <div class="modal-content small-modal">
+            <h2>Admin Access</h2>
+            <p>Enter passkey to manage content</p>
+            <input type="password" id="admin-pass" placeholder="Enter passkey">
+            <button id="auth-admin-btn" class="submit-btn">Login</button>
+            <p id="auth-error" class="text-red hidden">Invalid Passkey</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
